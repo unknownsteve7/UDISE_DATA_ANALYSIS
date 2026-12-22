@@ -16,3 +16,4 @@ dbt_udise/venv/
 # Python bytecode & cache
 __pycache__/
 *.py[cod]
+data/database.duckdb
