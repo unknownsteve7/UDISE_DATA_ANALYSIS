@@ -17,3 +17,5 @@ dbt_udise/venv/
 __pycache__/
 *.py[cod]
 data/database.duckdb
+python_rebuild/venv
+python_rebuild/logs
