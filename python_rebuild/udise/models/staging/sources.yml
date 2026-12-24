@@ -1,0 +1,22 @@
+version: 2
+sources:
+  - name : udise_2324
+    meta :
+      external_location: '../../data/2023-24/{name}.parquet'
+    tables:
+      - name : enroll1
+      - name : enroll2
+      - name : profile1
+      - name : profile2
+      - name : teacher
+      - name : facility
+  - name : udise_2425
+    meta :
+      external_location : '../../data/2024-25/{name}.parquet'
+    tables:
+      - name : enroll1
+      - name : enroll2
+      - name : profile1
+      - name : profile2
+      - name : teacher
+      - name : facility
