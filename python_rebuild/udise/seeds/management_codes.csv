@@ -1,0 +1,22 @@
+management_code,management_name,management_group
+1,Department of Education,State Government
+2,Tribal Welfare Department,State Government
+3,Local Body,State Government
+4,Government Aided,Government Aided
+5,Private Unaided (Recognized),Private Unaided
+6,Other State Government Managed,State Government
+7,Partially Government Aided,Government Aided
+8,Unrecognized School,Others
+89,Minority Affairs Department,State Government
+90,Social Welfare Department,State Government
+91,Ministry of Labour,State Government
+92,Kendriya Vidyalaya Sangathan,Central Government
+93,Navodaya Vidyalaya Samiti,Central Government
+94,Sainik School,Central Government
+95,Railway School,Central Government
+96,Central Tibetan School,Central Government
+97,Madrasa Private Unaided (Recognized),Others
+98,Madrasa Unrecognized,Others
+99,Madrasa Aided (Recognized),Others
+101,Other Central Government/PSU Schools,Central Government
+102,Veda Schools/Gurukuls/Pathashalas (Aided/Unaided),Others

@@ -1,0 +1,34 @@
+item_group,item_id,group_name,item_name
+1,1,Social Category,General
+1,2,Social Category,SC
+1,3,Social Category,ST
+1,4,Social Category,OBC
+2,5,Minority Community,Muslim
+2,6,Minority Community,Christian
+2,7,Minority Community,Sikh
+2,8,Minority Community,Buddhist
+2,9,Minority Community,Parsi
+2,10,Minority Community,Jain
+3,13,BPL,Below Poverty Line
+4,1,CWSN,Blindness
+4,2,CWSN,Low Vision
+4,3,CWSN,Hearing Impairment (Deaf and Hard of Hearing)
+4,4,CWSN,Speech and Language Disability
+4,5,CWSN,Locomotor Disability
+4,6,CWSN,Mental Illness
+4,7,CWSN,Specific Learning Disabilities
+4,8,CWSN,Cerebral Palsy
+4,9,CWSN,Autism Spectrum Disorder
+4,10,CWSN,Multiple Disabilities Including Deaf-Blindness
+4,11,CWSN,Leprosy Cured
+4,12,CWSN,Dwarfism
+4,13,CWSN,Intellectual Disability
+4,14,CWSN,Muscular Dystrophy
+4,15,CWSN,Chronic Neurological Conditions
+4,16,CWSN,Multiple Sclerosis
+4,17,CWSN,Thalassemia
+4,18,CWSN,Hemophilia
+4,19,CWSN,Sickle Cell Disease
+4,20,CWSN,Acid Attack Victim
+5,0,Repeaters,Repeater Student
+10,32,EWS,EWS Enrolment
