@@ -16,6 +16,7 @@ management_attach as (
 
 profile1 as (
     SELECT pseudocode,
+    academic_year
     state,
     district,
     block,
