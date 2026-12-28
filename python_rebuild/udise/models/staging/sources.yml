@@ -1,22 +1,36 @@
 version: 2
 sources:
-  - name : udise_2324
-    meta :
+  - name: udise_2324
+    description: "UDISE+ Data Sharing Portal files for AY 2023-24"
+    meta:
       external_location: '../../data/2023-24/{name}.parquet'
     tables:
-      - name : enroll1
-      - name : enroll2
-      - name : profile1
-      - name : profile2
-      - name : teacher
-      - name : facility
-  - name : udise_2425
-    meta :
-      external_location : '../../data/2024-25/{name}.parquet'
+      - name: enroll1
+        description: "School enrolment by class and gender, split by category (item_group, item_id)."
+      - name: enroll2
+        description: "School enrolment by class and gender, split by age."
+      - name: profile1
+        description: "School profile: location, category, type, management."
+      - name: profile2
+        description: "School profile: grants, SMC, inspections and visits."
+      - name: teacher
+        description: "Teacher counts, social category, qualifications and classes taught."
+      - name: facility
+        description: "School infrastructure: building, toilets, water, electricity, labs, devices."
+  - name: udise_2425
+    description: "UDISE+ Data Sharing Portal files for AY 2024-25"
+    meta:
+      external_location: '../../data/2024-25/{name}.parquet'
     tables:
-      - name : enroll1
-      - name : enroll2
-      - name : profile1
-      - name : profile2
-      - name : teacher
-      - name : facility
+      - name: enroll1
+        description: "School enrolment by class and gender, split by category (item_group, item_id)."
+      - name: enroll2
+        description: "School enrolment by class and gender, split by age."
+      - name: profile1
+        description: "School profile: location, category, type, management."
+      - name: profile2
+        description: "School profile: grants, SMC, inspections and visits."
+      - name: teacher
+        description: "Teacher counts, social category, qualifications and classes taught."
+      - name: facility
+        description: "School infrastructure: building, toilets, water, electricity, labs, devices."
