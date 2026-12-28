@@ -1,0 +1,152 @@
+version: 2
+models:
+  - name: stg_enroll1
+    description: "Category-wise enrolment for both years. Grain: school, year, item_group, item_id. Groups overlap, so do not sum across groups."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: item_group, description: "1 social, 2 minority, 3 BPL, 4 CWSN, 5 repeaters, 10 EWS"}
+      - {name: item_id, description: "Category code within item_group"}
+      - {name: group_name, description: "Category group name from seed"}
+      - {name: item_name, description: "Category name from seed"}
+      - {name: cpp_b, description: "Pre-primary boys"}
+      - {name: cpp_g, description: "Pre-primary girls"}
+      - {name: c1_b, description: "Class 1 boys (includes transgender students)"}
+      - {name: c1_g, description: "Class 1 girls"}
+      - {name: c2_b, description: "Class 2 boys (includes transgender students)"}
+      - {name: c2_g, description: "Class 2 girls"}
+      - {name: c3_b, description: "Class 3 boys (includes transgender students)"}
+      - {name: c3_g, description: "Class 3 girls"}
+      - {name: c4_b, description: "Class 4 boys (includes transgender students)"}
+      - {name: c4_g, description: "Class 4 girls"}
+      - {name: c5_b, description: "Class 5 boys (includes transgender students)"}
+      - {name: c5_g, description: "Class 5 girls"}
+      - {name: c6_b, description: "Class 6 boys (includes transgender students)"}
+      - {name: c6_g, description: "Class 6 girls"}
+      - {name: c7_b, description: "Class 7 boys (includes transgender students)"}
+      - {name: c7_g, description: "Class 7 girls"}
+      - {name: c8_b, description: "Class 8 boys (includes transgender students)"}
+      - {name: c8_g, description: "Class 8 girls"}
+      - {name: c9_b, description: "Class 9 boys (includes transgender students)"}
+      - {name: c9_g, description: "Class 9 girls"}
+      - {name: c10_b, description: "Class 10 boys (includes transgender students)"}
+      - {name: c10_g, description: "Class 10 girls"}
+      - {name: c11_b, description: "Class 11 boys (includes transgender students)"}
+      - {name: c11_g, description: "Class 11 girls"}
+      - {name: c12_b, description: "Class 12 boys (includes transgender students)"}
+      - {name: c12_g, description: "Class 12 girls"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+
+  - name: stg_enroll2
+    description: "Age-wise enrolment for both years. Grain: school, year, age."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: item_group, description: "Always 8 (age-wise enrolment)"}
+      - {name: age, description: "Student age in years, renamed from item_id"}
+      - {name: cpp_b, description: "Pre-primary boys"}
+      - {name: cpp_g, description: "Pre-primary girls"}
+      - {name: c1_b, description: "Class 1 boys (includes transgender students)"}
+      - {name: c1_g, description: "Class 1 girls"}
+      - {name: c2_b, description: "Class 2 boys (includes transgender students)"}
+      - {name: c2_g, description: "Class 2 girls"}
+      - {name: c3_b, description: "Class 3 boys (includes transgender students)"}
+      - {name: c3_g, description: "Class 3 girls"}
+      - {name: c4_b, description: "Class 4 boys (includes transgender students)"}
+      - {name: c4_g, description: "Class 4 girls"}
+      - {name: c5_b, description: "Class 5 boys (includes transgender students)"}
+      - {name: c5_g, description: "Class 5 girls"}
+      - {name: c6_b, description: "Class 6 boys (includes transgender students)"}
+      - {name: c6_g, description: "Class 6 girls"}
+      - {name: c7_b, description: "Class 7 boys (includes transgender students)"}
+      - {name: c7_g, description: "Class 7 girls"}
+      - {name: c8_b, description: "Class 8 boys (includes transgender students)"}
+      - {name: c8_g, description: "Class 8 girls"}
+      - {name: c9_b, description: "Class 9 boys (includes transgender students)"}
+      - {name: c9_g, description: "Class 9 girls"}
+      - {name: c10_b, description: "Class 10 boys (includes transgender students)"}
+      - {name: c10_g, description: "Class 10 girls"}
+      - {name: c11_b, description: "Class 11 boys (includes transgender students)"}
+      - {name: c11_g, description: "Class 11 girls"}
+      - {name: c12_b, description: "Class 12 boys (includes transgender students)"}
+      - {name: c12_g, description: "Class 12 girls"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+
+  - name: stg_facility
+    description: "Infrastructure indicators for both years. Grain: school, year."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: has_pucca_building_blocks, description: "1 if the school has at least one pucca block, else 0"}
+      - {name: has_boundary_wall, description: "1 if the boundary wall is pucca (code 1), else 0"}
+      - {name: good_class_score, description: "Share of classrooms in good condition (0 if no classrooms)"}
+      - {name: good_func_toilet_boys, description: "Share of boys toilets that are functional (0 if none)"}
+      - {name: good_func_toilet_girls, description: "Share of girls toilets that are functional (0 if none)"}
+      - {name: has_urinals_boys, description: "1 if boys urinals exist, else 0"}
+      - {name: has_urinals_girls, description: "1 if girls urinals exist, else 0"}
+      - {name: has_handwash_near_toilet, description: "1 if soap handwash is near toilets, else 0"}
+      - {name: has_handwash_for_meal, description: "1 if soap handwash is available for meals, else 0"}
+      - {name: has_func_handpump, description: "1 if a functional hand pump exists, else 0"}
+      - {name: has_func_prot_well, description: "1 if a functional protected well exists, else 0"}
+      - {name: has_func_tap, description: "1 if functional tap water exists, else 0"}
+      - {name: has_func_pack_water, description: "1 if packaged water is available, else 0"}
+      - {name: has_electricity, description: "1 if a functional electricity connection exists, else 0"}
+      - {name: has_solar_panel, description: "1 if a solar panel exists, else 0"}
+      - {name: has_library, description: "1 if a library exists, else 0"}
+      - {name: has_book_bank, description: "1 if a book bank exists, else 0"}
+      - {name: has_reading_corner, description: "1 if a reading corner exists, else 0"}
+      - {name: has_playground, description: "1 if a playground exists, else 0"}
+      - {name: has_medical_checkups, description: "1 if medical check-ups were conducted, else 0"}
+      - {name: has_ramps, description: "1 if a ramp exists, else 0"}
+      - {name: has_handrails, description: "1 if ramp handrails exist, else 0"}
+      - {name: has_furniture, description: "1 if furniture is available for all students, else 0"}
+      - {name: has_phy_lab, description: "Physics lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_chem_lab, description: "Chemistry lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_bio_lab, description: "Biology lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_math_lab, description: "Mathematics lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_lang_lab, description: "Language lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_geo_lab, description: "Geography lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_home_sc_lab, description: "Home science lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_psycho_lab, description: "Psychology lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_comp_lab, description: "Computer science lab: 1 for source codes 1-2, 0 for codes 3-4, null otherwise"}
+      - {name: has_comp_ict_lab, description: "1 if a computer/ICT lab exists, else 0"}
+      - {name: has_ict_lab, description: "1 if a Samagra Shiksha ICT lab exists, else 0"}
+      - {name: has_laptop, description: "1 if at least one laptop, else 0"}
+      - {name: has_tablet, description: "1 if at least one tablet, else 0"}
+      - {name: has_desktop, description: "1 if at least one desktop, else 0"}
+      - {name: has_digiboard, description: "1 if at least one digital board, else 0"}
+      - {name: has_teacherdev, description: "1 if at least one PC with an integrated teaching-learning device, else 0"}
+      - {name: has_server, description: "1 if at least one server, else 0"}
+      - {name: has_projector, description: "1 if at least one projector, else 0"}
+      - {name: has_printer, description: "1 if at least one printer, else 0"}
+      - {name: has_internet, description: "1 if internet is available, else 0"}
+      - {name: has_dth, description: "1 if DTH/TV access exists, else 0"}
+      - {name: has_spl_educator, description: "1 if a special educator is available (dedicated or cluster level), else 0"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+
+  - name: stg_profile1
+    description: "School profile with management names, both years. Grain: school, year."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: state, description: "State name"}
+      - {name: district, description: "District name"}
+      - {name: block, description: "Block name"}
+      - {name: pincode, description: "PIN code"}
+      - {name: lgd_block_name, description: "Block name as per LGD"}
+      - {name: lgd_urban_local_body_name, description: "Urban local body name as per LGD"}
+      - {name: rural_urban, description: "School location: Rural or Urban"}
+      - {name: school_category, description: "Class range offered by the school"}
+      - {name: school_type, description: "Boys, Girls or Co-Educational"}
+      - {name: management_name, description: "Management name from seed"}
+      - {name: management_group, description: "Management group from seed"}
+      - {name: lowclass, description: "Lowest class in the school"}
+      - {name: highclass, description: "Highest class in the school"}
+      - {name: approachable_road, description: "All-weather road access: 1 yes, 2 no"}
+      - {name: avg_instr_days, description: "Average instructional days"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+
+  - name: stg_teacher
+    description: "Teacher counts for both years. Grain: school, year."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: total_teachers, description: "Total teachers"}
+      - {name: male_teachers, description: "Male teachers"}
+      - {name: female_teachers, description: "Female teachers"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
