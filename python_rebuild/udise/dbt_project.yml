@@ -17,3 +17,5 @@ clean-targets:
 
 models:
   udise:
+    staging:
+      +materialized: view 
