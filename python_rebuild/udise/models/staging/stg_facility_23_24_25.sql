@@ -8,7 +8,7 @@ facility as (
          pseudocode,
          case when pucca_building_blocks > 0 then 1 else 0 end as has_pucca_building_blocks,
          case when boundary_wall = 1 then 1 else 0 end as has_boundary_wall,
-         COALESCE((classrooms_in_good_condition/NULLIF(total_class_rooms,0)),0) as good_class_score,
+         least(coalesce(classrooms_in_good_condition / nullif(total_class_rooms, 0), 0), 1) as good_class_score,
          COALESCE((total_boys_func_toilet/NULLIF(total_boys_toilet,0)),0) as good_func_toilet_boys,
          COALESCE((total_girls_func_toilet/NULLIF(total_girls_toilet,0)),0) as good_func_toilet_girls,
          case when urinal_boys > 0 then 1 else 0 end as has_urinals_boys,
