@@ -1,22 +1,18 @@
 # UDISE+ National Educational Policy & Analytics Engine
-### End-to-End Big Data Analytics Engineering on India's 1.47 Million Schools
+### End-to-End Analytics Engineering on India's 1.47 Million Schools (2023–24 & 2024–25)
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Apache Spark](https://img.shields.io/badge/Apache_Spark-3.5-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://postgresql.org)
+[![DuckDB](https://img.shields.io/badge/DuckDB-Analytics_DB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)](https://duckdb.org)
 [![dbt](https://img.shields.io/badge/dbt-Core_1.11-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](https://getdbt.com)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.30+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![DuckDB](https://img.shields.io/badge/DuckDB-Fast_Attach-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)](https://duckdb.org)
+[![Apache Spark](https://img.shields.io/badge/Apache_Spark-3.5-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org)
 
 ---
 
 ## Executive Summary
 
-The **Unified District Information System for Education (UDISE+)** is the official census and primary data backbone of school education in India, capturing details across **1.47+ million schools**, **9.5+ million teachers**, and **260+ million students** across 28 States and 8 Union Territories.
+The **Unified District Information System for Education (UDISE+)** is India's official school education census, covering **1.47+ million schools**, **9.5+ million teachers**, and **260+ million students** across 28 States and 8 Union Territories.
 
-This project delivers an enterprise-grade **Modern Data Stack (MDS)** pipeline and analytical engine that ingests multi-year UDISE datasets (**2023–24** and **2024–25**), normalizes multi-gigabyte raw tables using **PySpark** and **DuckDB**, structures production data marts in **PostgreSQL** using **dbt**, and exposes evidence-based policy scorecards through an interactive **Streamlit Dashboard** and **Power BI Data Marts**.
-
-Designed for **District Magistrates (DMs), Educational Administrators, and Public Policy Officers**, the system transforms raw administrative records into actionable interventions targeting dropout hot-spots, sanitation deficits, teacher misallocations, and socio-economic disparities.
+This project implements a **3-layer dbt + DuckDB analytics engineering pipeline** (`python_rebuild/udise`) over multi-year UDISE+ datasets (**2023–24** and **2024–25**). It standardizes raw census files into **10 staging views**, computes core school, enrolment, infrastructure, and retention metrics in **7 intermediate models**, and exposes **21 analytics marts** validated by **76 automated data quality tests**.
 
 ---
 
@@ -24,94 +20,54 @@ Designed for **District Magistrates (DMs), Educational Administrators, and Publi
 
 ```mermaid
 flowchart TD
-    subgraph S1["1. Raw Ingestion Layer (4+ GB)"]
-        A1["2023-24 Census CSVs<br/>(Enrollment, Facilities, Profiles, Teachers)"]
-        A2["2024-25 Census CSVs<br/>(Enrollment, Facilities, Profiles, Teachers)"]
+    subgraph S1["1. Raw & Parquet Data Layer"]
+        A1["2023-24 & 2024-25 UDISE+ Datasets<br/>(Profile, Facilities, Enrollment 1 & 2, Teachers)"]
+        A2["PySpark CSV → Parquet Conversion<br/>(data/convert_all_to_parquet.py)"]
     end
 
-    subgraph S2["2. Big Data Processing (PySpark)"]
-        B["PySpark Batch Conversion<br/>High-throughput CSV to Columnar Parquet"]
+    subgraph S2["2. Analytical Engine (DuckDB)"]
+        B[("DuckDB (dev.duckdb)<br/>Raw Sources + Lookup Seeds")]
     end
 
-    subgraph S3["3. Warehousing & Staging"]
-        C["DuckDB Engine<br/>Direct Bulk Loading into PostgreSQL"]
-        D[("PostgreSQL 16: udise<br/>12 Normalized Source Tables")]
+    subgraph S3["3. dbt Core 3-Layer DAG (python_rebuild/udise)"]
+        C["Staging Layer (10 Views)<br/>Standardized Profiles, Facilities, Teachers, Category & Age Enrolment"]
+        D["Intermediate Layer (7 Models)<br/>School Base, 45-Item Infra Score, Enrolment Totals, Cohort Retention"]
+        E["Marts Layer (21 Tables)<br/>District Summaries, Equity, Factors, Correlations & Stage Bottlenecks"]
+        F["Automated Schema Validation<br/>76 data_tests (not_null, accepted_values)"]
     end
 
-    subgraph S4["4. Analytics Engineering (dbt Core)"]
-        E["Two-Tier dbt DAG<br/>10 Staging Views → 21 Analytics Marts"]
-        F["Automated Schema Validation<br/>76 Tests: not_null, unique, accepted_values"]
-    end
-
-    subgraph S5["5. Semantic & Presentation Layer"]
-        G["Power BI Data Marts<br/>(District & Cohort Transition CSVs)"]
-        H["Interactive Streamlit Dashboard<br/>(dashboard/app.py)"]
-    end
-
-    A1 & A2 --> B
-    B --> C --> D
-    D --> E --> F
-    E --> G
-    E --> H
+    A1 --> A2 --> B
+    B --> C --> D --> E
+    C & D & E --> F
 ```
 
 ---
 
-## Key Policy Problems Diagnosed & Solved
+## dbt Model Architecture (10 Staging · 7 Intermediate · 21 Marts · 76 Tests)
 
-### 1. Gender Parity & Sanitation Infrastructure
-* **Challenge:** High adolescent girl dropouts between Upper Primary (Class 8) and Secondary (Class 9).
-* **Analytical Finding:** Transition rates for girls drop significantly in schools lacking functional, dedicated girls' toilets.
-* **Metric:** Gender Parity Index ($GPI = \frac{\text{Girls}}{\text{Boys}}$) and Class 8→9 transition rate correlated with functional toilet indicators.
+### 1. Staging Layer (`models/staging/` — 10 Views · 22 Tests)
+Standardizes and combines `2023-24` and `2024-25` raw sources with management and item-group lookups:
+- **Core Combined Views (5):** `stg_profile1_23_24_25`, `stg_facility_23_24_25`, `stg_teachers_23_24_25`, `stg_enrollment1_23_24_25`, `stg_enrollment2_23_24_25`
+- **Category-Filtered Views (5):** `stg_enrollment_social`, `stg_enrollment_minority`, `stg_enrollment_cwsn`, `stg_enrollment_repeaters`, `stg_enrollment_ews`
 
-### 2. Pupil-Teacher Ratio (PTR) & RTE Compliance
-* **Challenge:** Imbalances in rural vs. urban teacher deployments violating Right to Education (RTE) guidelines.
-* **Standard:** RTE threshold is $\le 30:1$ for Primary and $\le 35:1$ for Secondary.
-* **Metric:** Automated school-level PTR classification flagging `Under-staffed (PTR > 30)`, `Under-staffed (PTR > 35)`, and `Well-staffed` institutions.
+### 2. Intermediate Layer (`models/intermediate/` — 7 Models · 24 Tests)
+Computes reusable school-level building blocks:
+- `int_school_base`: School profile joined with total enrolment (`total_students`, `total_boys`, `total_girls`)
+- `int_infra_score`: 45-item composite infrastructure score (`infra_score` 0–45) and tier (`Good`, `Average`, `Poor`)
+- `int_enrollment_base` & `int_enrollment_category`: Class-wise and social-category enrolment totals
+- `int_age_totals`: Age-wise enrolment totals (`Pre-Primary` to `Class 12`)
+- `int_retention` & `int_retention_category`: Class `N` (`2023-24`) → Class `N+1` (`2024-25`) progression and repeaters
 
-### 3. Composite School Infrastructure Index (0–7)
-* **Challenge:** Evaluating multiple isolated amenities (power, computers, toilets, library, water) without an aggregated score.
-* **Metric:** A unified 7-point infrastructure scale assessing:
-  1. Functional Electricity
-  2. Functional Girls' Toilet
-  3. Functional Boys' Toilet
-  4. School Library Availability
-  5. Playground Access
-  6. Internet Connectivity
-  7. Computer / ICT Laboratory
+### 3. Analytics Marts (`models/marts/` — 21 Tables · 30 Tests)
 
-### 4. Student Progression Funnels & Repeater Rates
-* **Challenge:** Locating critical educational leakages in the schooling lifecycle.
-* **Metric:** Funnel tracking across **Pre-Primary $\to$ Class 1 Entry $\to$ Class 5 Exit $\to$ Class 8 Exit $\to$ Class 10 Exit $\to$ Class 12 Completion**, along with grade-wise repeater percentages.
-
-### 5. Inter-Sectoral Health & Nutritional Linkage
-* **Challenge:** Examining external socio-economic barriers affecting learning continuity.
-* **Metric:** Joint analysis cross-referencing district BPL/EWS enrollment shares against **NFHS-5 child anemia rates** across states.
-
----
-
-## dbt Model Architecture (Staging & Analytics Marts)
-
-The analytical warehouse follows a two-tier dbt architecture with materialization strategies configured in `dbt_project.yml`:
-* **Staging Layer (`models/staging/` — Materialized as Views):** Cleans, casts, and standardizes raw 2023–24 and 2024–25 census sources (`stg_profile1`, `stg_profile1_2425`, `stg_facilities`, `stg_facilities_2425`, `stg_enrollment1`, `stg_enrollment1_2425`, `stg_enrollment2`, `stg_enrollment2_2425`, `stg_teachers`, `stg_teachers_2425`).
-* **Analytics Marts (`models/marts/` — Materialized as Tables):** Modular business logic consuming staging views via `ref()` for policy analysis and year-on-year comparisons.
-* **Schema Validation & Tests:** 76 automated dbt tests including `not_null`, `unique` primary key constraints, and `accepted_values` validation on academic years.
-
-### Analytics Marts Catalog (21 Production Models)
-
-| Domain | Baseline Model (2023–24) | Year-on-Year Model (2023–24 vs 2024–25) | Analytical Scope |
-| :--- | :--- | :--- | :--- |
-| **Girls Retention & Infra** | `girls_retention_vs_infra` | `yoy_girls_retention_vs_infra` | Class 8→9 transition rate vs functional girls' toilets & power |
-| **Teacher Allocation** | `ptr_and_teacher_allocation` | `yoy_ptr_and_teacher_allocation` | School-level PTR, RTE compliance flags, and teacher gender ratio |
-| **Infrastructure Strength** | `infra_score_vs_enrollment` | `yoy_infra_score_vs_enrollment` | 7-point composite amenity score correlated with enrollment size |
-| **Social & Regional Equity**| `regional_social_disparities` | `yoy_regional_social_disparities` | Rural vs Urban breakdown across General, SC, ST, and OBC groups |
-| **Socio-Economic & Health** | `socio_economic_and_health_proxies` | `yoy_socio_economic_and_health_proxies` | BPL & EWS enrollments linked with NFHS-5 state child anemia rates |
-| **School Management** | `school_management_and_facility_impact` | `yoy_school_management_and_facility_impact` | Govt vs Private Aided/Unaided facilities (Smart TVs, libraries) |
-| **Aspirational Districts** | `girls_retention_aspirational_districts`| `yoy_girls_retention_aspirational_districts` | Rural school gender parity and critical disparity flags (<0.95) |
-| **Transition Bottlenecks** | `transition_bottlenecks` | `yoy_transition_bottlenecks` | Progression drop-offs at Class 8→9 and Class 10→11 checkpoints |
-| **Inclusion & CWSN** | `cwsn_enrolment_disability` | `yoy_cwsn_enrolment_disability` | Disaggregation across 21 RPwD Act disability classifications |
-| **Age-Grade Distortion** | `age_grade_distortion` | `yoy_age_grade_distortion` | Class 1 Underage (<5), Normal-age (5–6), and Overage (>6) shares |
-| **Progression Funnel** | `student_progression_funnel` | — | Macro cohort flow from Pre-Primary through Class 12 |
+| Policy Domain | Mart Models | Analytical Focus |
+| :--- | :--- | :--- |
+| **State & District Performance** | `mart_district_summary`, `mart_state_yoy_performance`, `mart_state_dropout_ranking` | YoY enrolment growth, PTR, facility coverage, and state dropout rankings |
+| **Equity & Demographics** | `mart_retention`, `mart_retention_demographics`, `mart_urban_rural_retention`, `mart_gender_retention`, `mart_caste_retention` | Retention & dropout disaggregated by rural/urban, gender, and social category |
+| **Teachers & Sanitation** | `mart_teacher_availability_retention`, `mart_toilet_availability_retention` | Impact of PTR bands and functional boys/girls toilets on retention |
+| **Enrolment & Infrastructure** | `mart_ptr_by_enrolment_level`, `mart_facilities_by_enrolment_level`, `mart_poor_infra_impact`, `mart_infra_enrolment_correlation` | PTR/facility variation across school sizes and Pearson correlations (`CORR`) |
+| **School Type & Amenities** | `mart_dropout_factors`, `mart_school_type_retention`, `mart_management_retention`, `mart_library_impact_retention`, `mart_labs_impact_retention`, `mart_digital_access_retention` | Impact of management group, school gender type, libraries, labs, and digital access |
+| **Stage Transitions** | `mart_stage_transition_bottlenecks` | Bottlenecks at Primary→Upper Primary (`5→6`), Upper Primary→Secondary (`8→9`), and Secondary→Higher Secondary (`10→11`) |
 
 ---
 
@@ -119,47 +75,31 @@ The analytical warehouse follows a two-tier dbt architecture with materializatio
 
 ```text
 UDISE/
-├── dashboard/
-│   ├── app.py                      # Interactive Streamlit analytics application
-│   └── requirements.txt            # Dashboard dependencies (streamlit, plotly, etc.)
 ├── data/
-│   ├── 2023-24/                    # Raw UDISE CSV census files (2023-24)
-│   ├── 2023-24_parquet/            # Optimized Parquet tables (2023-24)
-│   ├── 2024-25/                    # Raw UDISE CSV census files (2024-25)
-│   ├── 2024-25_parquet/            # Optimized Parquet tables (2024-25)
-│   ├── convert_all_to_parquet.py   # PySpark batch conversion (2023-24)
-│   ├── convert_2024_25_to_parquet.py # PySpark batch conversion (2024-25)
-│   └── powerbi_exports/            # Pre-aggregated dimensional data marts:
-│       ├── district_policy_indicators.csv       (46,400+ district rows)
-│       ├── cohort_transitions_state_district.csv (6,000+ cohort matrices)
-│       └── nfhs5_state_anemia_rates.csv         (State health benchmarks)
-├── dbt_udise/
-│   └── udise_analytics/
-│       ├── dbt_project.yml         # Staging (views) & Marts (tables) configurations
+│   ├── 2023-24/                      # Raw UDISE+ CSVs (2023-24)
+│   ├── 2024-25/                      # Raw UDISE+ CSVs (2024-25)
+│   ├── convert_all_to_parquet.py     # PySpark CSV-to-Parquet batch conversion (2023-24)
+│   └── convert_2024_25_to_parquet.py # PySpark CSV-to-Parquet batch conversion (2024-25)
+├── python_rebuild/
+│   ├── 01_data-exploration.ipynb     # Exploratory DuckDB & schema notebook
+│   └── udise/                        # Primary dbt + DuckDB project
+│       ├── dbt_project.yml           # Project & materialization configuration
+│       ├── seeds/                    # enroll1_item_codes.csv, management_codes.csv
 │       └── models/
-│           ├── staging/            # 10 Staging views cleaning & standardizing raw census tables
-│           │   ├── src_udise.yml   # Raw source definitions (public, public_2425)
-│           │   └── stg_udise.yml   # Staging documentation & validation tests
-│           └── marts/              # 21 Analytical marts
-│               ├── policy/         # 11 Baseline policy marts
-│               ├── yoy/            # 10 Year-on-Year comparative marts
-│               └── marts_models.yml# Marts documentation, constraints, & accepted_values tests
-├── python/
-│   ├── UDISE_Data_Analysis.ipynb   # Exploratory PySpark & DuckDB analysis
-│   └── load_2425_to_postgres.py    # Automated DuckDB-to-PostgreSQL loading (os.getenv configured)
-├── sql/
-│   └── enrollment1_analysis.sql    # Exploratory SQL analysis queries
-├── .env.example                    # Template environment variables for DB credentials
-└── Schema and Participant Brief/   # Official government schema manuals & PDFs
+│           ├── staging/              # 10 staging views + sources.yml + _staging.yml (22 tests)
+│           ├── intermediate/         # 7 intermediate models + _intermediate.yml (24 tests)
+│           └── marts/                # 21 analytics marts + _marts.yml (30 tests)
+├── dbt_udise/                        # Earlier PostgreSQL-backed dbt project
+└── Schema and Participant Brief/     # Official UDISE+ schema manuals & briefs
 ```
 
 ---
 
-## Key Highlights & Takeaways
-* **Data Scale:** 1.47 million schools analyzed across two full academic years (~4 GB raw census data).
-* **High-Throughput Ingestion:** DuckDB-to-PostgreSQL direct attach engine for fast bulk loading.
-* **Production dbt Architecture:** Two-tier DAG (`staging/` views $\to$ `marts/` tables) with 76 automated schema and constraint tests.
-* **Actionable Outputs:** Filterable priority district matrices for resource allocation and infrastructure planning.
+## Quickstart
 
----
-*Maintained for educational analytics, public policy evaluation, and evidence-based governance.*
+Run the full dbt build (seeds, models, and all 76 tests) inside `python_rebuild\udise`:
+
+```powershell
+cd python_rebuild\udise
+dbt build
+```
