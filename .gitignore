@@ -7,7 +7,7 @@ powerbi_exports/
 UDISE Education Dataset/
 Schema and Participant Brief/
 dbt_udise/venv/
-
+dev.duckdb
 # Environment variables & secrets
 .env
 .env.*
@@ -16,3 +16,6 @@ dbt_udise/venv/
 # Python bytecode & cache
 __pycache__/
 *.py[cod]
+data/database.duckdb
+python_rebuild/venv
+python_rebuild/logs

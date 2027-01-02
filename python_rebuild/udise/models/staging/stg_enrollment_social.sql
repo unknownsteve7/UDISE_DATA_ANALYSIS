@@ -1,0 +1,11 @@
+select
+    pseudocode,
+    academic_year,
+    item_id,
+    item_name as social_category,
+    cpp_b, cpp_g,
+    c1_b, c1_g, c2_b, c2_g, c3_b, c3_g, c4_b, c4_g,
+    c5_b, c5_g, c6_b, c6_g, c7_b, c7_g, c8_b, c8_g,
+    c9_b, c9_g, c10_b, c10_g, c11_b, c11_g, c12_b, c12_g
+from {{ ref('stg_enrollment1_23_24_25') }}
+where item_group = 1

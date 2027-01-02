@@ -1,0 +1,236 @@
+version: 2
+models:
+  - name: int_age_totals
+    description: "Age-wise enrolment totals. Grain: school, academic year, age."
+    columns:
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
+      - name: age
+        description: "Student age in years"
+        data_tests: [not_null]
+      - {name: cpp_b, description: "Pre-primary boys"}
+      - {name: cpp_g, description: "Pre-primary girls"}
+      - {name: cpp_total, description: "Pre-primary students"}
+      - {name: c1_b, description: "Class 1 boys"}
+      - {name: c1_g, description: "Class 1 girls"}
+      - {name: class_1_total, description: "Class 1 students"}
+      - {name: c2_b, description: "Class 2 boys"}
+      - {name: c2_g, description: "Class 2 girls"}
+      - {name: class_2_total, description: "Class 2 students"}
+      - {name: c3_b, description: "Class 3 boys"}
+      - {name: c3_g, description: "Class 3 girls"}
+      - {name: class_3_total, description: "Class 3 students"}
+      - {name: c4_b, description: "Class 4 boys"}
+      - {name: c4_g, description: "Class 4 girls"}
+      - {name: class_4_total, description: "Class 4 students"}
+      - {name: c5_b, description: "Class 5 boys"}
+      - {name: c5_g, description: "Class 5 girls"}
+      - {name: class_5_total, description: "Class 5 students"}
+      - {name: c6_b, description: "Class 6 boys"}
+      - {name: c6_g, description: "Class 6 girls"}
+      - {name: class_6_total, description: "Class 6 students"}
+      - {name: c7_b, description: "Class 7 boys"}
+      - {name: c7_g, description: "Class 7 girls"}
+      - {name: class_7_total, description: "Class 7 students"}
+      - {name: c8_b, description: "Class 8 boys"}
+      - {name: c8_g, description: "Class 8 girls"}
+      - {name: class_8_total, description: "Class 8 students"}
+      - {name: c9_b, description: "Class 9 boys"}
+      - {name: c9_g, description: "Class 9 girls"}
+      - {name: class_9_total, description: "Class 9 students"}
+      - {name: c10_b, description: "Class 10 boys"}
+      - {name: c10_g, description: "Class 10 girls"}
+      - {name: class_10_total, description: "Class 10 students"}
+      - {name: c11_b, description: "Class 11 boys"}
+      - {name: c11_g, description: "Class 11 girls"}
+      - {name: class_11_total, description: "Class 11 students"}
+      - {name: c12_b, description: "Class 12 boys"}
+      - {name: c12_g, description: "Class 12 girls"}
+      - {name: class_12_total, description: "Class 12 students"}
+      - {name: total_boys, description: "Boys, pre-primary to class 12"}
+      - {name: total_girls, description: "Girls, pre-primary to class 12"}
+      - {name: total_students, description: "Students, pre-primary to class 12"}
+
+  - name: int_enrollment_category
+    description: "Enrolment by social category (item_group = 1). Grain: school, academic year, social category."
+    columns:
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
+      - name: item_id
+        description: "1 General, 2 SC, 3 ST, 4 OBC"
+        data_tests: [not_null]
+      - {name: item_name, description: "Social category name"}
+      - {name: cpp_b, description: "Pre-primary boys"}
+      - {name: cpp_g, description: "Pre-primary girls"}
+      - {name: cpp_students, description: "Pre-primary students"}
+      - {name: c1_b, description: "Class 1 boys"}
+      - {name: c1_g, description: "Class 1 girls"}
+      - {name: class_1_students, description: "Class 1 students"}
+      - {name: c2_b, description: "Class 2 boys"}
+      - {name: c2_g, description: "Class 2 girls"}
+      - {name: class_2_students, description: "Class 2 students"}
+      - {name: c3_b, description: "Class 3 boys"}
+      - {name: c3_g, description: "Class 3 girls"}
+      - {name: class_3_students, description: "Class 3 students"}
+      - {name: c4_b, description: "Class 4 boys"}
+      - {name: c4_g, description: "Class 4 girls"}
+      - {name: class_4_students, description: "Class 4 students"}
+      - {name: c5_b, description: "Class 5 boys"}
+      - {name: c5_g, description: "Class 5 girls"}
+      - {name: class_5_students, description: "Class 5 students"}
+      - {name: c6_b, description: "Class 6 boys"}
+      - {name: c6_g, description: "Class 6 girls"}
+      - {name: class_6_students, description: "Class 6 students"}
+      - {name: c7_b, description: "Class 7 boys"}
+      - {name: c7_g, description: "Class 7 girls"}
+      - {name: class_7_students, description: "Class 7 students"}
+      - {name: c8_b, description: "Class 8 boys"}
+      - {name: c8_g, description: "Class 8 girls"}
+      - {name: class_8_students, description: "Class 8 students"}
+      - {name: c9_b, description: "Class 9 boys"}
+      - {name: c9_g, description: "Class 9 girls"}
+      - {name: class_9_students, description: "Class 9 students"}
+      - {name: c10_b, description: "Class 10 boys"}
+      - {name: c10_g, description: "Class 10 girls"}
+      - {name: class_10_students, description: "Class 10 students"}
+      - {name: c11_b, description: "Class 11 boys"}
+      - {name: c11_g, description: "Class 11 girls"}
+      - {name: class_11_students, description: "Class 11 students"}
+      - {name: c12_b, description: "Class 12 boys"}
+      - {name: c12_g, description: "Class 12 girls"}
+      - {name: class_12_students, description: "Class 12 students"}
+      - {name: total_boys, description: "Boys, pre-primary to class 12"}
+      - {name: total_girls, description: "Girls, pre-primary to class 12"}
+      - name: total_students
+        description: "Students, pre-primary to class 12"
+        data_tests: [not_null]
+
+  - name: int_enrollment_base
+    description: "School enrolment totals, summed over social categories. Grain: school, academic year."
+    columns:
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
+      - {name: cpp_b, description: "Pre-primary boys"}
+      - {name: cpp_g, description: "Pre-primary girls"}
+      - {name: cpp_students, description: "Pre-primary students"}
+      - {name: c1_b, description: "Class 1 boys"}
+      - {name: c1_g, description: "Class 1 girls"}
+      - {name: class_1_students, description: "Class 1 students"}
+      - {name: c2_b, description: "Class 2 boys"}
+      - {name: c2_g, description: "Class 2 girls"}
+      - {name: class_2_students, description: "Class 2 students"}
+      - {name: c3_b, description: "Class 3 boys"}
+      - {name: c3_g, description: "Class 3 girls"}
+      - {name: class_3_students, description: "Class 3 students"}
+      - {name: c4_b, description: "Class 4 boys"}
+      - {name: c4_g, description: "Class 4 girls"}
+      - {name: class_4_students, description: "Class 4 students"}
+      - {name: c5_b, description: "Class 5 boys"}
+      - {name: c5_g, description: "Class 5 girls"}
+      - {name: class_5_students, description: "Class 5 students"}
+      - {name: c6_b, description: "Class 6 boys"}
+      - {name: c6_g, description: "Class 6 girls"}
+      - {name: class_6_students, description: "Class 6 students"}
+      - {name: c7_b, description: "Class 7 boys"}
+      - {name: c7_g, description: "Class 7 girls"}
+      - {name: class_7_students, description: "Class 7 students"}
+      - {name: c8_b, description: "Class 8 boys"}
+      - {name: c8_g, description: "Class 8 girls"}
+      - {name: class_8_students, description: "Class 8 students"}
+      - {name: c9_b, description: "Class 9 boys"}
+      - {name: c9_g, description: "Class 9 girls"}
+      - {name: class_9_students, description: "Class 9 students"}
+      - {name: c10_b, description: "Class 10 boys"}
+      - {name: c10_g, description: "Class 10 girls"}
+      - {name: class_10_students, description: "Class 10 students"}
+      - {name: c11_b, description: "Class 11 boys"}
+      - {name: c11_g, description: "Class 11 girls"}
+      - {name: class_11_students, description: "Class 11 students"}
+      - {name: c12_b, description: "Class 12 boys"}
+      - {name: c12_g, description: "Class 12 girls"}
+      - {name: class_12_students, description: "Class 12 students"}
+      - {name: total_boys, description: "Boys, pre-primary to class 12"}
+      - {name: total_girls, description: "Girls, pre-primary to class 12"}
+      - name: total_students
+        description: "Students, pre-primary to class 12"
+        data_tests: [not_null]
+
+  - name: int_school_base
+    description: "School profile joined with enrolment totals. All profile schools are kept. Grain: school, academic year."
+    columns:
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests: [not_null]
+      - name: state
+        description: "State name"
+        data_tests: [not_null]
+      - {name: district, description: "District name"}
+      - name: rural_urban
+        description: "School location: Rural or Urban"
+        data_tests: [not_null]
+      - {name: management_group, description: "Management group"}
+      - {name: school_type, description: "Boys, Girls or Co-Educational"}
+      - {name: school_category, description: "Class range offered by the school"}
+      - {name: total_boys, description: "Boys, pre-primary to class 12 (0 if no enrolment rows)"}
+      - {name: total_girls, description: "Girls, pre-primary to class 12 (0 if no enrolment rows)"}
+      - {name: total_students, description: "Students, pre-primary to class 12 (0 if no enrolment rows)"}
+
+  - name: int_infra_score
+    description: "Infrastructure score from 45 items; maximum 45. Grain: school, academic year. Lab items are often unavailable to lower-level schools, so compare within school category."
+    columns:
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests: [not_null]
+      - name: infra_score
+        description: "Sum of 42 yes/no indicators and 3 ratios (good classrooms, functional boys and girls toilets). Missing values count as 0."
+        data_tests: [not_null]
+      - name: infra_status
+        description: "Good if score > 30, Average if > 15 and <= 30, else Poor"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Good', 'Average', 'Poor']
+
+  - name: int_retention
+    description: "Class N in 2023-24 against class N+1 in 2024-25. Grain: school, from_class. Aggregate to district or higher before computing rates, because students change schools."
+    columns:
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: from_class
+        description: "Starting class N, 1 to 11"
+        data_tests: [not_null]
+      - {name: prev_students, description: "Students in class N in 2023-24"}
+      - {name: curr_students, description: "Students in class N+1 in 2024-25"}
+      - {name: repeaters, description: "Repeaters in class N+1 in 2024-25"}
