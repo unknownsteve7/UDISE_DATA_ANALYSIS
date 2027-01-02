@@ -209,3 +209,44 @@ models:
           - accepted_values:
               arguments:
                 values: ['2023-24', '2024-25']
+
+
+  - name: stg_enrollment_social
+    description: "Social category-wise enrolment (item_group = 1) for both years."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - {name: item_id, description: "Category code"}
+      - {name: social_category, description: "Social category name"}
+
+  - name: stg_enrollment_minority
+    description: "Minority group enrolment (item_group = 2) for both years."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - {name: item_id, description: "Category code"}
+      - {name: minority_group, description: "Minority group name"}
+
+  - name: stg_enrollment_cwsn
+    description: "Children With Special Needs (CWSN) enrolment (item_group = 4) for both years."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - {name: item_id, description: "Category code"}
+      - {name: cwsn_category, description: "CWSN category name"}
+
+  - name: stg_enrollment_repeaters
+    description: "Grade-wise repeaters (item_group = 5) for both years."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - {name: item_id, description: "Category code"}
+      - {name: repeater_category, description: "Repeater category name"}
+
+  - name: stg_enrollment_ews
+    description: "Economically Weaker Section (EWS) enrolment (item_group = 10) for both years."
+    columns:
+      - {name: pseudocode, description: "Unique school identifier"}
+      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - {name: item_id, description: "Category code"}
+      - {name: ews_category, description: "EWS category name"}

@@ -179,3 +179,138 @@ models:
       - {name: corr_infra_vs_dropout, description: "Pearson correlation between infra_score and school dropout ratio"}
       - {name: corr_ptr_vs_enrolment, description: "Pearson correlation between PTR and total_students"}
       - {name: corr_ptr_vs_dropout, description: "Pearson correlation between PTR and school dropout ratio"}
+
+
+  - name: mart_state_yoy_performance
+    description: "State-level YoY enrolment, PTR, and infrastructure score comparison (2023-24 vs 2024-25)."
+    columns:
+      - {name: academic_year, description: "Academic year"}
+      - {name: state, description: "State or UT name"}
+      - {name: total_schools, description: "Distinct schools"}
+      - {name: total_students, description: "Total students"}
+      - {name: yoy_enrolment_change_pct, description: "YoY percentage change in enrolment"}
+
+  - name: mart_state_dropout_ranking
+    description: "State-level overall retention and dropout ranking (2023-24 -> 2024-25)."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+      - {name: dropout_rate_pct, description: "Net dropout rate percentage"}
+
+  - name: mart_urban_rural_retention
+    description: "Urban vs Rural retention and dropout rates by state and class."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: from_class, description: "Origin class"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+      - {name: dropout_rate_pct, description: "Net dropout rate percentage"}
+
+  - name: mart_gender_retention
+    description: "Boys vs Girls retention and dropout rates by state and locality."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: boys_retention_rate_pct, description: "Boys retention rate percentage"}
+      - {name: girls_retention_rate_pct, description: "Girls retention rate percentage"}
+
+  - name: mart_caste_retention
+    description: "Social category (General, SC, ST, OBC) retention and dropout rates by state and locality."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: social_category, description: "Social category"}
+      - {name: retention_rate_pct, description: "Retention rate percentage"}
+      - {name: dropout_rate_pct, description: "Dropout rate percentage"}
+
+  - name: mart_teacher_availability_retention
+    description: "Retention and dropout rates across Pupil-Teacher Ratio (PTR) bands."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: ptr_band, description: "PTR tier"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+      - {name: dropout_rate_pct, description: "Net dropout rate percentage"}
+
+  - name: mart_toilet_availability_retention
+    description: "Retention and dropout rates by functional boys and girls toilet availability."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: has_func_boys_toilet, description: "1 if functional boys toilet exists, else 0"}
+      - {name: has_func_girls_toilet, description: "1 if functional girls toilet exists, else 0"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+
+  - name: mart_ptr_by_enrolment_level
+    description: "Pupil-Teacher Ratio variation across school enrolment size bands."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: enrolment_band, description: "School enrolment size band"}
+      - {name: pupil_teacher_ratio, description: "Aggregate PTR"}
+
+  - name: mart_facilities_by_enrolment_level
+    description: "Facility availability (toilets, library, labs, digital access) across school enrolment size bands."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: enrolment_band, description: "School enrolment size band"}
+      - {name: avg_infra_score, description: "Average infrastructure score"}
+
+  - name: mart_poor_infra_impact
+    description: "Comparison of Poor, Average, and Good infrastructure on enrolment and dropout rates."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: infra_status, description: "Good, Average, or Poor"}
+      - {name: avg_enrolment_per_school, description: "Average students per school"}
+      - {name: dropout_rate_pct, description: "Net dropout rate percentage"}
+
+  - name: mart_school_type_retention
+    description: "Retention and dropout rates by school type (Boys, Girls, Co-Educational)."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: school_type, description: "School gender type"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+
+  - name: mart_management_retention
+    description: "Retention, dropout, PTR, and infrastructure by school management group."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: management_group, description: "Management group"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+
+  - name: mart_library_impact_retention
+    description: "Impact of library/book bank/reading corner availability on retention."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: has_library_any, description: "1 if library/book bank/reading corner exists, else 0"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+
+  - name: mart_labs_impact_retention
+    description: "Impact of science/math/language/computer lab availability on retention."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: has_any_lab, description: "1 if any lab exists, else 0"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+
+  - name: mart_digital_access_retention
+    description: "Impact of digital/ICT/internet/digiboard access on retention."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: has_digital_access, description: "1 if digital access exists, else 0"}
+      - {name: retention_rate_pct, description: "Net retention rate percentage"}
+
+  - name: mart_stage_transition_bottlenecks
+    description: "Transition bottlenecks for Primary -> Upper Primary (5->6), Upper Primary -> Secondary (8->9), and Secondary -> Higher Secondary (10->11)."
+    columns:
+      - {name: state, description: "State or UT name"}
+      - {name: rural_urban, description: "Rural or Urban"}
+      - {name: transition_stage, description: "Stage transition label"}
+      - {name: transition_rate_pct, description: "Transition rate percentage"}
+      - {name: bottleneck_drop_rate_pct, description: "Drop rate percentage at transition"}
