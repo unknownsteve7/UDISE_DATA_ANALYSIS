@@ -4,11 +4,29 @@ models:
   - name: mart_district_summary
     description: "District and rural/urban summary of enrolment, teachers, pupil-teacher ratio (PTR), infrastructure scores, facility coverage, and YoY enrolment change. Grain: academic_year, state, district, rural_urban."
     columns:
-      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
-      - {name: state, description: "State or Union Territory name"}
-      - {name: district, description: "District name"}
-      - {name: rural_urban, description: "Locality classification: Rural or Urban"}
-      - {name: total_schools, description: "Distinct count of schools"}
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
+      - name: state
+        description: "State or Union Territory name"
+        data_tests: [not_null]
+      - name: district
+        description: "District name"
+        data_tests: [not_null]
+      - name: rural_urban
+        description: "Locality classification: Rural or Urban"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Rural', 'Urban']
+      - name: total_schools
+        description: "Distinct count of schools"
+        data_tests: [not_null]
       - {name: total_students, description: "Total enrolled students (Pre-primary to Class 12)"}
       - {name: total_boys, description: "Total enrolled boys"}
       - {name: total_girls, description: "Total enrolled girls"}
@@ -29,12 +47,36 @@ models:
   - name: mart_retention
     description: "Class-to-class retention and dropout rates (2023-24 -> 2024-25), highlighting key school stage transitions. Grain: state, district, rural_urban, from_class."
     columns:
-      - {name: state, description: "State or Union Territory name"}
-      - {name: district, description: "District name"}
-      - {name: rural_urban, description: "Locality classification: Rural or Urban"}
-      - {name: from_class, description: "Origin class in 2023-24 (1 to 11)"}
-      - {name: to_class, description: "Destination class in 2024-25 (2 to 12)"}
-      - {name: transition_stage, description: "Stage transition label (Primary -> Upper Primary, Upper Primary -> Secondary, Secondary -> Higher Secondary, or Within Stage)"}
+      - name: state
+        description: "State or Union Territory name"
+        data_tests: [not_null]
+      - name: district
+        description: "District name"
+        data_tests: [not_null]
+      - name: rural_urban
+        description: "Locality classification: Rural or Urban"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Rural', 'Urban']
+      - name: from_class
+        description: "Origin class in 2023-24 (1 to 11)"
+        data_tests: [not_null]
+      - name: to_class
+        description: "Destination class in 2024-25 (2 to 12)"
+        data_tests: [not_null]
+      - name: transition_stage
+        description: "Stage transition label (Primary -> Upper Primary, Upper Primary -> Secondary, Secondary -> Higher Secondary, or Within Stage)"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Primary -> Upper Primary'
+                  - 'Upper Primary -> Secondary'
+                  - 'Secondary -> Higher Secondary'
+                  - 'Within Stage'
       - {name: prev_students, description: "Enrolment in from_class during 2023-24"}
       - {name: curr_students, description: "Enrolment in to_class during 2024-25"}
       - {name: repeaters, description: "Repeaters in to_class during 2024-25"}
@@ -45,13 +87,31 @@ models:
   - name: mart_retention_demographics
     description: "Class-to-class retention and dropout rates (2023-24 -> 2024-25) disaggregated by rural/urban locality, social category, and gender. Grain: state, district, rural_urban, social_category, from_class."
     columns:
-      - {name: state, description: "State or Union Territory name"}
-      - {name: district, description: "District name"}
-      - {name: rural_urban, description: "Locality classification: Rural or Urban"}
-      - {name: social_category, description: "Social category (General, SC, ST, OBC)"}
-      - {name: from_class, description: "Origin class in 2023-24 (1 to 11)"}
-      - {name: to_class, description: "Destination class in 2024-25 (2 to 12)"}
-      - {name: transition_stage, description: "Stage transition label"}
+      - name: state
+        description: "State or Union Territory name"
+        data_tests: [not_null]
+      - name: district
+        description: "District name"
+        data_tests: [not_null]
+      - name: rural_urban
+        description: "Locality classification: Rural or Urban"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Rural', 'Urban']
+      - name: social_category
+        description: "Social category (General, SC, ST, OBC)"
+        data_tests: [not_null]
+      - name: from_class
+        description: "Origin class in 2023-24 (1 to 11)"
+        data_tests: [not_null]
+      - name: to_class
+        description: "Destination class in 2024-25 (2 to 12)"
+        data_tests: [not_null]
+      - name: transition_stage
+        description: "Stage transition label"
+        data_tests: [not_null]
       - {name: prev_boys, description: "Boys enrolled in from_class (2023-24)"}
       - {name: curr_boys, description: "Boys enrolled in to_class (2024-25)"}
       - {name: prev_girls, description: "Girls enrolled in from_class (2023-24)"}
@@ -68,19 +128,29 @@ models:
   - name: mart_dropout_factors
     description: "Retention, dropout, enrolment, and PTR segmented by school characteristics and facility availability (2023-24 baseline). Grain: state, rural_urban, management_group, school_type, infra_status, enrolment_band, ptr_band, facility flags."
     columns:
-      - {name: state, description: "State or Union Territory name"}
-      - {name: rural_urban, description: "Locality classification: Rural or Urban"}
+      - name: state
+        description: "State or Union Territory name"
+        data_tests: [not_null]
+      - name: rural_urban
+        description: "Locality classification: Rural or Urban"
+        data_tests: [not_null]
       - {name: management_group, description: "School management group (Government, Private Unaided, etc.)"}
       - {name: school_type, description: "School gender type (Boys, Girls, Co-Educational, Unknown)"}
       - {name: infra_status, description: "Infrastructure tier (Good, Average, Poor)"}
-      - {name: enrolment_band, description: "School size tier based on total_students"}
-      - {name: ptr_band, description: "Pupil-Teacher Ratio tier (No Teachers, Optimal <=30, Moderate 31-45, High >45)"}
+      - name: enrolment_band
+        description: "School size tier based on total_students"
+        data_tests: [not_null]
+      - name: ptr_band
+        description: "Pupil-Teacher Ratio tier (No Teachers, Optimal <=30, Moderate 31-45, High >45)"
+        data_tests: [not_null]
       - {name: has_func_boys_toilet, description: "1 if school has functional boys toilet, else 0"}
       - {name: has_func_girls_toilet, description: "1 if school has functional girls toilet, else 0"}
       - {name: has_library_any, description: "1 if school has library, book bank, or reading corner, else 0"}
       - {name: has_any_lab, description: "1 if school has any science, math, language, or computer lab, else 0"}
       - {name: has_digital_access, description: "1 if school has ICT/computer lab, internet, digiboard, projector, laptop, desktop, or tablet, else 0"}
-      - {name: school_count, description: "Distinct count of schools in this segment"}
+      - name: school_count
+        description: "Distinct count of schools in this segment"
+        data_tests: [not_null]
       - {name: total_students, description: "Total enrolled students in this segment (2023-24)"}
       - {name: total_teachers, description: "Total teachers in this segment (2023-24)"}
       - {name: avg_enrolment_per_school, description: "Average students per school"}
@@ -94,9 +164,13 @@ models:
   - name: mart_infra_enrolment_correlation
     description: "State-level averages and Pearson correlations between infrastructure score, PTR, student enrolment, and school dropout ratio. Grain: state, infra_status."
     columns:
-      - {name: state, description: "State or Union Territory name"}
+      - name: state
+        description: "State or Union Territory name"
+        data_tests: [not_null]
       - {name: infra_status, description: "Infrastructure tier (Good, Average, Poor)"}
-      - {name: school_count, description: "Distinct count of schools"}
+      - name: school_count
+        description: "Distinct count of schools"
+        data_tests: [not_null]
       - {name: avg_infra_score, description: "Average infrastructure score"}
       - {name: avg_enrolment_per_school, description: "Average student enrolment per school"}
       - {name: avg_ptr, description: "Average school-level Pupil-Teacher Ratio"}

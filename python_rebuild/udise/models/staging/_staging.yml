@@ -3,9 +3,15 @@ models:
   - name: stg_enrollment1_23_24_25
     description: "Category-wise enrolment for both years. Grain: school, year, item_group, item_id. Groups overlap, so do not sum across groups."
     columns:
-      - {name: pseudocode, description: "Unique school identifier"}
-      - {name: item_group, description: "1 social, 2 minority, 3 BPL, 4 CWSN, 5 repeaters, 10 EWS"}
-      - {name: item_id, description: "Category code within item_group"}
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: item_group
+        description: "1 social, 2 minority, 3 BPL, 4 CWSN, 5 repeaters, 10 EWS"
+        data_tests: [not_null]
+      - name: item_id
+        description: "Category code within item_group"
+        data_tests: [not_null]
       - {name: group_name, description: "Category group name from seed"}
       - {name: item_name, description: "Category name from seed"}
       - {name: cpp_b, description: "Pre-primary boys"}
@@ -34,13 +40,27 @@ models:
       - {name: c11_g, description: "Class 11 girls"}
       - {name: c12_b, description: "Class 12 boys (includes transgender students)"}
       - {name: c12_g, description: "Class 12 girls"}
-      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
 
   - name: stg_enrollment2_23_24_25
     description: "Age-wise enrolment for both years. Grain: school, year, age."
     columns:
-      - {name: pseudocode, description: "Unique school identifier"}
-      - {name: item_group, description: "Always 8 (age-wise enrolment)"}
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: item_group
+        description: "Always 8 (age-wise enrolment)"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [8]
       - {name: age, description: "Student age in years, renamed from item_id"}
       - {name: cpp_b, description: "Pre-primary boys"}
       - {name: cpp_g, description: "Pre-primary girls"}
@@ -68,12 +88,20 @@ models:
       - {name: c11_g, description: "Class 11 girls"}
       - {name: c12_b, description: "Class 12 boys (includes transgender students)"}
       - {name: c12_g, description: "Class 12 girls"}
-      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
 
   - name: stg_facility_23_24_25
     description: "Infrastructure indicators for both years. Grain: school, year."
     columns:
-      - {name: pseudocode, description: "Unique school identifier"}
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
       - {name: has_pucca_building_blocks, description: "1 if the school has at least one pucca block, else 0"}
       - {name: has_boundary_wall, description: "1 if the boundary wall is pucca (code 1), else 0"}
       - {name: good_class_score, description: "Share of classrooms in good condition (0 if no classrooms)"}
@@ -87,7 +115,12 @@ models:
       - {name: has_func_prot_well, description: "1 if a functional protected well exists, else 0"}
       - {name: has_func_tap, description: "1 if functional tap water exists, else 0"}
       - {name: has_func_pack_water, description: "1 if packaged water is available, else 0"}
-      - {name: has_electricity, description: "1 if a functional electricity connection exists, else 0"}
+      - name: has_electricity
+        description: "1 if a functional electricity connection exists, else 0"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
       - {name: has_solar_panel, description: "1 if a solar panel exists, else 0"}
       - {name: has_library, description: "1 if a library exists, else 0"}
       - {name: has_book_bank, description: "1 if a book bank exists, else 0"}
@@ -119,19 +152,37 @@ models:
       - {name: has_internet, description: "1 if internet is available, else 0"}
       - {name: has_dth, description: "1 if DTH/TV access exists, else 0"}
       - {name: has_spl_educator, description: "1 if a special educator is available (dedicated or cluster level), else 0"}
-      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
 
   - name: stg_profile1_23_24_25
     description: "School profile with management names, both years. Grain: school, year."
     columns:
-      - {name: pseudocode, description: "Unique school identifier"}
-      - {name: state, description: "State name"}
-      - {name: district, description: "District name"}
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
+      - name: state
+        description: "State name"
+        data_tests: [not_null]
+      - name: district
+        description: "District name"
+        data_tests: [not_null]
       - {name: block, description: "Block name"}
       - {name: pincode, description: "PIN code"}
       - {name: lgd_block_name, description: "Block name as per LGD"}
       - {name: lgd_urban_local_body_name, description: "Urban local body name as per LGD"}
-      - {name: rural_urban, description: "School location: Rural or Urban"}
+      - name: rural_urban
+        description: "School location: Rural or Urban"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Rural', 'Urban']
       - {name: school_category, description: "Class range offered by the school"}
       - {name: school_type, description: "Boys, Girls or Co-Educational"}
       - {name: management_name, description: "Management name from seed"}
@@ -145,8 +196,16 @@ models:
   - name: stg_teachers_23_24_25
     description: "Teacher counts for both years. Grain: school, year."
     columns:
-      - {name: pseudocode, description: "Unique school identifier"}
+      - name: pseudocode
+        description: "Unique school identifier"
+        data_tests: [not_null]
       - {name: total_teachers, description: "Total teachers"}
       - {name: male_teachers, description: "Male teachers"}
       - {name: female_teachers, description: "Female teachers"}
-      - {name: academic_year, description: "Academic year: 2023-24 or 2024-25"}
+      - name: academic_year
+        description: "Academic year: 2023-24 or 2024-25"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2023-24', '2024-25']
