@@ -4,7 +4,6 @@
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![DuckDB](https://img.shields.io/badge/DuckDB-Analytics_DB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)](https://duckdb.org)
 [![dbt](https://img.shields.io/badge/dbt-Core_1.11-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](https://getdbt.com)
-[![Apache Spark](https://img.shields.io/badge/Apache_Spark-3.5-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org)
 
 ---
 
@@ -20,9 +19,8 @@ This project implements a **3-layer dbt + DuckDB analytics engineering pipeline*
 
 ```mermaid
 flowchart TD
-    subgraph S1["1. Raw & Parquet Data Layer"]
-        A1["2023-24 & 2024-25 UDISE+ Datasets<br/>(Profile, Facilities, Enrollment 1 & 2, Teachers)"]
-        A2["PySpark CSV → Parquet Conversion<br/>(data/convert_all_to_parquet.py)"]
+    subgraph S1["1. Raw Data Layer"]
+        A1["2023-24 & 2024-25 UDISE+ CSVs<br/>(Profile, Facilities, Enrollment 1 & 2, Teachers)"]
     end
 
     subgraph S2["2. Analytical Engine (DuckDB)"]
@@ -36,7 +34,7 @@ flowchart TD
         F["Automated Schema Validation<br/>76 data_tests (not_null, accepted_values)"]
     end
 
-    A1 --> A2 --> B
+    A1 --> B
     B --> C --> D --> E
     C & D & E --> F
 ```
@@ -77,9 +75,7 @@ Computes reusable school-level building blocks:
 UDISE/
 ├── data/
 │   ├── 2023-24/                      # Raw UDISE+ CSVs (2023-24)
-│   ├── 2024-25/                      # Raw UDISE+ CSVs (2024-25)
-│   ├── convert_all_to_parquet.py     # PySpark CSV-to-Parquet batch conversion (2023-24)
-│   └── convert_2024_25_to_parquet.py # PySpark CSV-to-Parquet batch conversion (2024-25)
+│   └── 2024-25/                      # Raw UDISE+ CSVs (2024-25)
 ├── python_rebuild/
 │   ├── 01_data-exploration.ipynb     # Exploratory DuckDB & schema notebook
 │   └── udise/                        # Primary dbt + DuckDB project
