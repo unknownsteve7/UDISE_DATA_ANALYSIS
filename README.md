@@ -4,7 +4,6 @@
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![DuckDB](https://img.shields.io/badge/DuckDB-Analytics_DB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)](https://duckdb.org)
 [![dbt](https://img.shields.io/badge/dbt-Core_1.11-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](https://getdbt.com)
-[![Apache Spark](https://img.shields.io/badge/Apache_Spark-3.5-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org)
 
 ---
 
@@ -94,12 +93,3 @@ UDISE/
 ```
 
 ---
-
-## Quickstart
-
-Run the full dbt build (seeds, models, and all 76 tests) inside `python_rebuild\udise`:
-
-```powershell
-cd python_rebuild\udise
-dbt build
-```
